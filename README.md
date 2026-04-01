@@ -1,3 +1,5 @@
+🇬🇧 [English](README.md) | 🇷🇺 [Русский](README.ru.md)
+
 # Human Design MCP Server
 
 The first full-featured Human Design calculator for AI assistants.
@@ -152,7 +154,7 @@ Calculations verified against [humdes.com](https://humdes.com) — the leading R
 
 ```bash
 source .venv/bin/activate
-python tests/test_artem.py
+python tests/test_chart.py
 ```
 
 ## License
