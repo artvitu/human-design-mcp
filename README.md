@@ -163,4 +163,4 @@ MIT — use freely for any purpose, commercial or personal.
 
 ## Author
 
-Built by [Systemno](https://systemno.ru) — Bitrix24 integrator & "Life as Project" platform.
+Built by Artem Ustyuzhanin ([@artvitu](https://github.com/artvitu)).
