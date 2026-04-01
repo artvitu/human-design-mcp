@@ -8,3 +8,6 @@ build/
 *.swp
 *.swo
 .DS_Store
+.idea/
+.vscode/
+*.egg

@@ -2,14 +2,14 @@
 
 The first full-featured Human Design calculator for AI assistants.
 
-Calculate rave charts, transits, and compatibility — directly from Claude, Cursor, or any MCP-compatible client.
+Calculate rave charts, transits, and compatibility — directly from Claude, Cursor, Windsurf, or any MCP-compatible client.
 
 ## Features
 
 | Feature | Status |
 |---|---|
 | Type, Profile, Authority, Strategy | ✅ |
-| All 36 channels with circuit info | ✅ |
+| All 37 channels with circuit info | ✅ |
 | All 64 gates with lines | ✅ |
 | 9 centers (defined/open) | ✅ |
 | Incarnation Cross (angle + name) | ✅ |
@@ -26,8 +26,8 @@ Calculate rave charts, transits, and compatibility — directly from Claude, Cur
 ### Install
 
 ```bash
-git clone https://github.com/systemno/hd-mcp-server.git
-cd hd-mcp-server
+git clone https://github.com/artvitu/human-design-mcp.git
+cd human-design-mcp
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -41,7 +41,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 {
   "mcpServers": {
     "human-design": {
-      "command": "/path/to/hd-mcp-server/.venv/bin/python",
+      "command": "/absolute/path/to/human-design-mcp/.venv/bin/python",
       "args": ["-m", "server"]
     }
   }
@@ -56,8 +56,23 @@ Add to `.cursor/mcp.json` or equivalent:
 {
   "mcpServers": {
     "human-design": {
-      "command": "/path/to/hd-mcp-server/.venv/bin/python",
+      "command": "/absolute/path/to/human-design-mcp/.venv/bin/python",
       "args": ["-m", "server"]
+    }
+  }
+}
+```
+
+### Configure Antigravity (Gemini Code Assist)
+
+Add to your MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "human-design": {
+      "command": "/absolute/path/to/human-design-mcp/.venv/bin/python",
+      "args": ["server.py"]
     }
   }
 }
@@ -67,29 +82,29 @@ Add to `.cursor/mcp.json` or equivalent:
 
 ### `calculate_chart`
 
-Calculate a complete Human Design rave chart.
+Calculate a complete Human Design rave chart (bodygraph).
 
-```
+```python
 calculate_chart(
-    birth_year=1979,
-    birth_month=5,
-    birth_day=10,
-    birth_hour=9,
-    birth_minute=29,
-    birth_place="Киров"  # Auto-detects UTC+4 for 1979!
+    birth_year=1990,
+    birth_month=3,
+    birth_day=15,
+    birth_hour=14,
+    birth_minute=30,
+    birth_place="Moscow"  # Auto-detects timezone!
 )
 ```
 
-Returns: type, profile, authority, strategy, signature, not-self theme, defined/open centers, active channels, gates with lines/color/tone/base, incarnation cross, variables, definition type.
+**Returns:** type, profile, authority, strategy, signature, not-self theme, defined/open centers, active channels, gates with lines/color/tone/base, incarnation cross, variables (4 arrows), definition type.
 
 ### `get_transits`
 
 Calculate current (or dated) transit positions. Optional natal chart overlay shows temporarily activated channels.
 
-```
+```python
 get_transits(
-    birth_year=1979, birth_month=5, birth_day=10,
-    birth_hour=9, birth_minute=29, birth_place="Киров"
+    birth_year=1990, birth_month=3, birth_day=15,
+    birth_hour=14, birth_minute=30, birth_place="Moscow"
 )
 ```
 
@@ -97,17 +112,17 @@ get_transits(
 
 Composite chart and compatibility analysis between two people.
 
-```
+```python
 compare_charts(
-    person1_year=1979, person1_month=5, person1_day=10,
-    person1_hour=9, person1_minute=29, person1_place="Киров",
-    person2_year=1985, person2_month=3, person2_day=15,
-    person2_hour=14, person2_minute=0, person2_place="Москва",
-    person1_name="Артём", person2_name="Партнёр"
+    person1_year=1990, person1_month=3, person1_day=15,
+    person1_hour=14, person1_minute=30, person1_place="Moscow",
+    person2_year=1992, person2_month=7, person2_day=22,
+    person2_hour=9, person2_minute=0, person2_place="New York",
+    person1_name="Alice", person2_name="Bob"
 )
 ```
 
-Returns: each person's type/profile/authority, electromagnetic channels (attraction), dominance channels, compromise channels, composite type, chemistry score.
+**Returns:** each person's type/profile/authority, electromagnetic channels (attraction), dominance channels, compromise channels, composite type, chemistry score.
 
 ## Timezone Handling
 
@@ -132,6 +147,13 @@ Python port of [SharpAstrology.HumanDesign](https://github.com/CReizner/SharpAst
 ## Verification
 
 Calculations verified against [humdes.com](https://humdes.com) — the leading Russian-language Human Design calculator.
+
+## Running Tests
+
+```bash
+source .venv/bin/activate
+python tests/test_artem.py
+```
 
 ## License
 

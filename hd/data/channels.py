@@ -26,6 +26,7 @@ CHANNELS: list[Channel] = [
     Channel(20, 34, "Charisma", "Харизма", "Throat", "Sacral", "Integration"),
     Channel(20, 57, "The Brainwave", "Мозговая волна", "Throat", "Spleen", "Integration"),
     Channel(34, 57, "Power", "Сила", "Sacral", "Spleen", "Integration"),
+    Channel(10, 57, "Perfected Form", "Совершенной формы", "Self", "Spleen", "Integration"),
     # --- Individual Circuit: Knowing ---
     Channel(1, 8, "Inspiration", "Вдохновение", "Self", "Throat", "Individual"),
     Channel(23, 43, "Structuring", "Структурирование", "Throat", "Ajna", "Individual"),
