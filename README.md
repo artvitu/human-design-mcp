@@ -9,7 +9,7 @@ Calculate rave charts, transits, and compatibility — directly from Claude, Cur
 | Feature | Status |
 |---|---|
 | Type, Profile, Authority, Strategy | ✅ |
-| All 37 channels with circuit info | ✅ |
+| All 36 channels with circuit info | ✅ |
 | All 64 gates with lines | ✅ |
 | 9 centers (defined/open) | ✅ |
 | Incarnation Cross (angle + name) | ✅ |
